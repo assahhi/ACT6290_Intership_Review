@@ -45,7 +45,7 @@ dialog.addEventListener('click', event => { if(event.target===dialog) dialog.clo
 
 // Presentation tools and dashboard views contain no original dashboard figures.
 const polishStyle = document.createElement('link');
-polishStyle.rel = 'stylesheet'; polishStyle.href = './refinements.css?v=speaker-20261201'; document.head.append(polishStyle);
+polishStyle.rel = 'stylesheet'; polishStyle.href = './refinements.css?v=joy-20261201'; document.head.append(polishStyle);
 document.querySelector('meta[name="theme-color"]').content = '#e1251b';
 document.querySelector('.hero-visual').innerHTML = `<div class="hero-report"><span>INTERNSHIP REVIEW</span><strong>京东健康<br>实习阶段汇报</strong><div>商家运营 <i>×</i> AI 赋能 <i>×</i> 个人成长</div><a href="#ka">查看工作案例 ↗</a></div>`;
 document.querySelector('.hero-kicker').textContent = '京东健康 · 营养保健';
@@ -101,10 +101,10 @@ stage.addEventListener('keydown',event=>{if(event.key==='ArrowRight'){event.prev
 const brandLink=document.querySelector('.brand-lockup');
 brandLink.innerHTML='<strong class="header-report-name">ACT6290</strong><span>实习阶段汇报</span>';
 const headerIdentity=document.createElement('div');headerIdentity.className='header-identity';
-headerIdentity.innerHTML='<img class="header-school" src="./assets/cuhksz-logo.png" alt="香港中文大学（深圳）"><img class="header-logo" src="./assets/brand/logo.jpg" alt="京东健康 Logo">';
+headerIdentity.innerHTML='<img class="header-school" src="./assets/cuhksz-logo.png" alt="香港中文大学（深圳）"><img class="header-logo" src="./assets/brand/jd-health-logo.svg" alt="京东健康 Logo">';
 document.querySelector('.menu-toggle').before(headerIdentity);
 document.querySelector('.hero-school').remove();
-const footerArt=document.createElement('img');footerArt.className='corner-art';footerArt.src='./assets/brand/footer-art.jpg';footerArt.alt='';footerArt.setAttribute('aria-hidden','true');document.body.append(footerArt);
+const footerArt=document.createElement('img');footerArt.className='corner-art';footerArt.src='./assets/brand/footer-signature.svg';footerArt.alt='京东健康 · 首席健康管家';document.body.append(footerArt);
 
 // Native fullscreen keeps the original document scrollable by mouse wheel.
 const speakerButton=document.createElement('button');speakerButton.type='button';speakerButton.id='speakerButton';speakerButton.textContent='⛶ 演讲者模式';
@@ -133,3 +133,12 @@ async function exitSpeakerMode(){if(document.fullscreenElement)await document.ex
 speakerExit.addEventListener('click',exitSpeakerMode);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){setSpeakerMode(false);speakerNotice.hidden=true;}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.fullscreenElement&&document.body.classList.contains('speaker-mode'))exitSpeakerMode();});
+
+// JOY rests on the hero card corner; motion can be replayed or paused.
+const joy=document.createElement('div');joy.className='joy-mascot';
+const joyStyle=document.createElement('link');joyStyle.rel='stylesheet';joyStyle.href='./joy.css?v=joy-20261201';document.head.append(joyStyle);
+joy.innerHTML='<button class="joy-pet" type="button" aria-label="和趴在卡片上的 JOY 打招呼"><img src="./assets/brand/joy-prone.png" alt="白色京东 JOY 趴在汇报卡片右上角，前爪搭在边缘" width="1776" height="888"></button><button class="joy-toggle" type="button" aria-pressed="false" aria-label="暂停 JOY 动画">Ⅱ 暂停</button><span class="joy-hello" aria-hidden="true">Hi，准备好开讲了吗？</span>';
+document.querySelector('.hero-report').append(joy);
+let joyTimer;
+joy.querySelector('.joy-pet').addEventListener('click',()=>{joy.classList.remove('joy-greeting');void joy.offsetWidth;joy.classList.add('joy-greeting');clearTimeout(joyTimer);joyTimer=setTimeout(()=>joy.classList.remove('joy-greeting'),2000);});
+joy.querySelector('.joy-toggle').addEventListener('click',event=>{const paused=joy.classList.toggle('joy-paused');event.currentTarget.setAttribute('aria-pressed',String(paused));event.currentTarget.setAttribute('aria-label',paused?'播放 JOY 动画':'暂停 JOY 动画');event.currentTarget.textContent=paused?'▶ 播放':'Ⅱ 暂停';});
