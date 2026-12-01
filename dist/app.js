@@ -96,3 +96,40 @@ document.querySelector('#presentButton').addEventListener('click',()=>{renderSce
 document.querySelector('#closeStage').addEventListener('click',()=>stage.close());stage.addEventListener('close',()=>document.body.style.overflow='');
 document.querySelector('#previousScene').addEventListener('click',()=>renderScene(currentScene-1));document.querySelector('#nextScene').addEventListener('click',()=>renderScene(currentScene+1));
 stage.addEventListener('keydown',event=>{if(event.key==='ArrowRight'){event.preventDefault();renderScene(currentScene+1);}if(event.key==='ArrowLeft'){event.preventDefault();renderScene(currentScene-1);}});
+
+// Use the supplied brand images at their requested fixed positions.
+const brandLink=document.querySelector('.brand-lockup');
+brandLink.innerHTML='<strong class="header-report-name">ACT6290</strong><span>实习阶段汇报</span>';
+const headerIdentity=document.createElement('div');headerIdentity.className='header-identity';
+headerIdentity.innerHTML='<img class="header-school" src="./assets/cuhksz-logo.png" alt="香港中文大学（深圳）"><img class="header-logo" src="./assets/brand/logo.jpg" alt="京东健康 Logo">';
+document.querySelector('.menu-toggle').before(headerIdentity);
+document.querySelector('.hero-school').remove();
+const footerArt=document.createElement('img');footerArt.className='corner-art';footerArt.src='./assets/brand/footer-art.jpg';footerArt.alt='';footerArt.setAttribute('aria-hidden','true');document.body.append(footerArt);
+
+// Native fullscreen keeps the original document scrollable by mouse wheel.
+const speakerButton=document.createElement('button');speakerButton.type='button';speakerButton.id='speakerButton';speakerButton.textContent='⛶ 演讲者模式';
+document.querySelector('.report-tools').prepend(speakerButton);
+const speakerExit=document.createElement('button');speakerExit.type='button';speakerExit.className='speaker-exit';speakerExit.textContent='退出全屏 · Esc';speakerExit.hidden=true;document.body.append(speakerExit);
+const speakerNotice=document.createElement('div');speakerNotice.className='speaker-notice';speakerNotice.setAttribute('role','status');speakerNotice.hidden=true;document.body.append(speakerNotice);
+let speakerNoticeTimer;
+function setSpeakerMode(active){document.body.classList.toggle('speaker-mode',active);speakerExit.hidden=!active;speakerButton.setAttribute('aria-pressed',String(active));}
+speakerButton.setAttribute('aria-pressed','false');
+speakerButton.addEventListener('click',async()=>{
+  if(stage.open)stage.close();
+  if(dialog.open)dialog.close();
+  setSpeakerMode(true);
+  try{
+    if(!document.fullscreenElement){
+      if(!document.documentElement.requestFullscreen)throw new Error('Fullscreen unavailable');
+      await document.documentElement.requestFullscreen({navigationUI:'hide'});
+    }
+    speakerNotice.textContent='已进入演讲者模式 · 鼠标滚轮浏览 · Esc 退出';
+  }catch{
+    speakerNotice.textContent='当前浏览器未开放原生全屏，已启用演讲视图；可滚轮浏览，点击右下角退出。';
+  }
+  speakerNotice.hidden=false;clearTimeout(speakerNoticeTimer);speakerNoticeTimer=setTimeout(()=>speakerNotice.hidden=true,4500);
+});
+async function exitSpeakerMode(){if(document.fullscreenElement)await document.exitFullscreen();setSpeakerMode(false);speakerNotice.hidden=true;}
+speakerExit.addEventListener('click',exitSpeakerMode);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){setSpeakerMode(false);speakerNotice.hidden=true;}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.fullscreenElement&&document.body.classList.contains('speaker-mode'))exitSpeakerMode();});
