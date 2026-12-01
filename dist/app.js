@@ -45,7 +45,7 @@ dialog.addEventListener('click', event => { if(event.target===dialog) dialog.clo
 
 // Presentation tools and dashboard views contain no original dashboard figures.
 const polishStyle = document.createElement('link');
-polishStyle.rel = 'stylesheet'; polishStyle.href = './refinements.css'; document.head.append(polishStyle);
+polishStyle.rel = 'stylesheet'; polishStyle.href = './refinements.css?v=speaker-20261201'; document.head.append(polishStyle);
 document.querySelector('meta[name="theme-color"]').content = '#e1251b';
 document.querySelector('.hero-visual').innerHTML = `<div class="hero-report"><span>INTERNSHIP REVIEW</span><strong>京东健康<br>实习阶段汇报</strong><div>商家运营 <i>×</i> AI 赋能 <i>×</i> 个人成长</div><a href="#ka">查看工作案例 ↗</a></div>`;
 document.querySelector('.hero-kicker').textContent = '京东健康 · 营养保健';
