@@ -45,7 +45,7 @@ dialog.addEventListener('click', event => { if(event.target===dialog) dialog.clo
 
 // Presentation tools and dashboard views contain no original dashboard figures.
 const polishStyle = document.createElement('link');
-polishStyle.rel = 'stylesheet'; polishStyle.href = './refinements.css?v=joy-20261201'; document.head.append(polishStyle);
+polishStyle.rel = 'stylesheet'; polishStyle.href = './refinements.css?v=next-20261208'; document.head.append(polishStyle);
 document.querySelector('meta[name="theme-color"]').content = '#e1251b';
 document.querySelector('.hero-visual').innerHTML = `<div class="hero-report"><span>INTERNSHIP REVIEW</span><strong>京东健康<br>实习阶段汇报</strong><div>商家运营 <i>×</i> AI 赋能 <i>×</i> 个人成长</div><a href="#ka">查看工作案例 ↗</a></div>`;
 document.querySelector('.hero-kicker').textContent = '京东健康 · 营养保健';
@@ -89,7 +89,7 @@ dashboardTabs.forEach((button,index)=>{button.addEventListener('click',()=>selec
 const stage=document.createElement('dialog');stage.className='presentation-stage';stage.setAttribute('aria-label','汇报模式');
 stage.innerHTML='<div class="stage-top"><strong>JDH · 京东健康</strong><span>ACT6290 / 实习阶段汇报</span><button type="button" id="closeStage">退出汇报 ×</button></div><div id="stageContent" class="stage-content"></div><div class="stage-controls"><button type="button" id="previousScene">← 上一页</button><span id="sceneCount" aria-live="polite"></span><button type="button" id="nextScene">下一页 →</button></div>';
 document.body.append(stage);
-const scenes=[['实习目标',document.querySelector('#goals .two-grid')],['实习产出概览',document.querySelector('.overview-grid')],['KA 双心 · 主图迭代',document.querySelector('#ka .story-grid')],['新商引入',document.querySelector('#merchants .two-grid')],['横向 · 新用户增长',document.querySelector('#growth .story-grid')],['品牌分层升级',document.querySelector('#upgrade .story-grid')],['精细化运营',document.querySelector('#operations .two-grid')],['阶段复盘',document.querySelector('.review-grid')],['下一步安排',document.querySelector('.next-grid')]];
+const scenes=[['实习目标',document.querySelector('#goals .two-grid')],['实习产出概览',document.querySelector('.overview-grid')],['KA 双心 · 主图迭代',document.querySelector('#ka .story-grid')],['新商引入',document.querySelector('#merchants .two-grid')],['横向 · 新用户增长',document.querySelector('#growth .story-grid')],['品牌分层升级',document.querySelector('#upgrade .story-grid')],['精细化运营',document.querySelector('#operations .two-grid')],['阶段复盘',document.querySelector('.review-grid')],['求职进展',document.querySelector('.offers-panel')],['下一阶段安排',document.querySelector('.next-plan-panel')]];
 let currentScene=0;
 function renderScene(index){currentScene=Math.max(0,Math.min(scenes.length-1,index));const [title,source]=scenes[currentScene];const content=document.querySelector('#stageContent');content.replaceChildren();const titleNode=document.createElement('h2');titleNode.textContent=title;content.append(titleNode,source.cloneNode(true));document.querySelector('#sceneCount').textContent=`${currentScene+1} / ${scenes.length} · ← → 翻页，Esc 退出`;document.querySelector('#previousScene').disabled=currentScene===0;document.querySelector('#nextScene').disabled=currentScene===scenes.length-1;content.scrollTop=0;}
 document.querySelector('#presentButton').addEventListener('click',()=>{renderScene(0);stage.showModal();document.body.style.overflow='hidden';});
